@@ -22,13 +22,17 @@
     margin: 0; min-height: 100vh; color: var(--papel);
     font-family: Kalam, "Comic Sans MS", cursive;
     background-color: var(--mesa);
-    background-image:
-      repeating-linear-gradient(92deg, #ffffff06 0 2px, transparent 2px 7px),
-      repeating-linear-gradient(88deg, #00000012 0 1px, transparent 1px 11px);
+  }
+  body::before { /* madera fija, también en celular */
+    content: ""; position: fixed; inset: 0; z-index: -1;
+    background:
+      linear-gradient(#00000055, #00000055),
+      url("assets/madera.jpg") center / cover no-repeat;
   }
   main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 60px; }
 
   header { text-align: center; margin-bottom: 28px; }
+  .escudo { display: block; width: clamp(130px, 34vw, 210px); height: auto; margin: 0 auto 6px; filter: drop-shadow(0 6px 10px #0009); }
   header .grupo { font-family: 'Style Script', cursive; font-size: clamp(1.4rem, 4.5vw, 2rem); color: var(--kraft); }
   h1 { font-family: 'Style Script', cursive; font-weight: 400; font-size: clamp(2.8rem, 9vw, 5rem); margin: 6px 0 4px; line-height: 1; }
   header p { margin: 8px auto 0; max-width: 34rem; opacity: .85; line-height: 1.5; }
@@ -67,11 +71,12 @@
     color: var(--tinta);
   }
   .sobre .sello {
-    position: absolute; left: 50%; top: 40%; width: 26px; height: 26px; margin: -13px 0 0 -13px;
-    border-radius: 50%; background: var(--rojo); box-shadow: inset 0 0 0 3px #00000022, 0 1px 2px #0005;
+    position: absolute; left: 50%; top: 42%; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+    background: url("assets/sello.png") center / contain no-repeat;
+    filter: drop-shadow(0 2px 3px #0007);
   }
   .sobre.leida { filter: saturate(.7) brightness(.92); }
-  .sobre.leida .sello { background: #7d7d6a; }
+  .sobre.leida .sello { filter: grayscale(1) drop-shadow(0 2px 3px #0007); }
 
   .vacio { text-align: center; opacity: .8; padding: 30px 0; }
 
@@ -114,6 +119,7 @@
 <body>
 <main>
   <header>
+    <img class="escudo" src="assets/escudo.png" alt="Escudo del grupo">
     <div class="grupo" id="grupo"></div>
     <h1>Una carta para ti</h1>
     <p>Empieza un año nuevo y quisimos escribirle a cada integrante. Busca el sobre con tu nombre y ábrelo.</p>
