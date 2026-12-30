@@ -475,7 +475,7 @@ Escribe aquí el mensaje.`
 Escribe aquí el mensaje.`
   },
   { // 78
-    nombre: "Luis",
+    nombre: "Luis Ramos",
     carta: `Luis:
 
 Escribe aquí el mensaje.`
