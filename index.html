@@ -7,7 +7,7 @@
 <title>Hay un mensaje pensado para ti</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Style+Script&family=Libre+Caslon+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Style+Script&family=Libre+Caslon+Condensed:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --mesa: #3b2f2a;
@@ -20,7 +20,7 @@
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100vh; color: var(--papel);
-    font-family: Kalam, "Comic Sans MS", cursive;
+    font-family: Caveat, "Comic Sans MS", cursive;
     background-color: var(--mesa);
   }
   body::before { /* madera fija, también en celular */
@@ -104,6 +104,13 @@
   .hoja .cerrar:hover { color: var(--rojo); }
   .hoja .cerrar:focus-visible { outline: 2px solid var(--rojo); }
 
+  .hoja.imagen { background: none; box-shadow: none; padding: 0; max-width: 520px; }
+  .hoja.imagen .diseno { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 20px 50px #000a; }
+  .hoja.imagen .cerrar { top: -10px; right: -6px; width: 34px; height: 34px; padding: 0; text-align: center; line-height: 32px;
+    background: var(--papel); color: var(--tinta); border-radius: 50%; box-shadow: 0 2px 8px #0008; z-index: 1; }
+  .descargar { display: block; width: fit-content; margin: 16px auto 0; padding: 8px 20px; color: var(--papel);
+    border: 1px solid var(--papel); border-radius: 999px; text-decoration: none; }
+  .descargar:hover, .descargar:focus-visible { background: var(--papel); color: var(--tinta); }
   footer { text-align: center; opacity: .5; font-size: .8rem; margin-top: 50px; }
   @media (max-width: 480px) {
     main { padding: 28px 14px 40px; }
@@ -183,20 +190,39 @@ function pintar(filtro = "") {
 function abrir(p, origen) {
   ultimoFoco = origen || null;
   const hoja = $("hoja");
+  const id = slug(p.nombre);
   hoja.innerHTML = "";
+  hoja.className = "hoja";
   const x = document.createElement("button"); x.className = "cerrar"; x.textContent = "×"; x.setAttribute("aria-label", "Cerrar");
   x.onclick = cerrar;
-  const h = document.createElement("h2"); h.textContent = p.nombre;
-  const t = document.createElement("div"); t.className = "texto"; t.textContent = p.carta.trim();
-  const f = document.createElement("p"); f.className = "firma"; f.textContent = p.firma || FIRMA;
-  hoja.append(x, h, t, f);
+  hoja.append(x);
+
+  // Carta diseñada: assets/cartas/<nombre-apellido>.jpg. Si no existe, se muestra el texto de cartas.js
+  const img = new Image();
+  img.className = "diseno";
+  img.alt = "Carta para " + p.nombre + ": " + p.carta.trim().replace(/\s+/g, " ");
+  img.onload = () => {
+    hoja.classList.add("imagen");
+    const d = document.createElement("a");
+    d.className = "descargar"; d.textContent = "Guardar mi carta";
+    d.href = img.src; d.download = "carta-" + id + ".jpg";
+    hoja.append(img, d);
+  };
+  img.onerror = () => {
+    const h = document.createElement("h2"); h.textContent = p.nombre;
+    const t = document.createElement("div"); t.className = "texto"; t.textContent = p.carta.trim();
+    const f = document.createElement("p"); f.className = "firma"; f.textContent = p.firma || FIRMA;
+    hoja.append(h, t, f);
+  };
+  img.src = "assets/cartas/" + id + ".jpg";
+
   $("velo").classList.add("abierto");
   $("velo").scrollTop = 0;
   document.body.style.overflow = "hidden";
   x.focus();
-  leidas.add(slug(p.nombre));
+  leidas.add(id);
   localStorage.setItem("leidas", JSON.stringify([...leidas]));
-  if (location.hash !== "#" + slug(p.nombre)) history.replaceState(null, "", "#" + slug(p.nombre));
+  if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
 }
 
 function cerrar() {
