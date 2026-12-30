@@ -12,183 +12,483 @@ const FIRMA = "Coordinación de Comunicaciones";  // firma por defecto
 //   firma:  (opcional) si la carta la firma otra persona
 // La página los ordena alfabéticamente sola.
 const INTEGRANTES = [
-  {
-    nombre: "Nombre1 Apellido1",
-    carta: `Nombre1:
+  { // 1
+    nombre: "Fabiola Bautista",
+    carta: `Fabiola:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre2 Apellido2",
-    carta: `Nombre2:
+  { // 2
+    nombre: "Rosbel Benítez",
+    carta: `Rosbel:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre3 Apellido3",
-    carta: `Nombre3:
+  { // 3
+    nombre: "Raquel Espinoza",
+    carta: `Raquel:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre4 Apellido4",
-    carta: `Nombre4:
+  { // 4
+    nombre: "Bryan Castellanos",
+    carta: `Bryan:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre5 Apellido5",
-    carta: `Nombre5:
+  { // 5
+    nombre: "Diana Fernández",
+    carta: `Diana:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre6 Apellido6",
-    carta: `Nombre6:
+  { // 6
+    nombre: "Elmer López",
+    carta: `Elmer:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre7 Apellido7",
-    carta: `Nombre7:
+  { // 7
+    nombre: "Samira García",
+    carta: `Samira:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre8 Apellido8",
-    carta: `Nombre8:
+  { // 8
+    nombre: "Samuel Gonzales",
+    carta: `Samuel:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre9 Apellido9",
-    carta: `Nombre9:
+  { // 9
+    nombre: "Olvin Varillas",
+    carta: `Olvin:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre10 Apellido10",
-    carta: `Nombre10:
+  { // 10
+    nombre: "Eduardo Gómez",
+    carta: `Eduardo:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre11 Apellido11",
-    carta: `Nombre11:
+  { // 11
+    nombre: "Josué Quiroz",
+    carta: `Josué:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre12 Apellido12",
-    carta: `Nombre12:
+  { // 12
+    nombre: "Keisy Cantarero",
+    carta: `Keisy:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre13 Apellido13",
-    carta: `Nombre13:
+  { // 13
+    nombre: "Angie Murillo",
+    carta: `Angie:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre14 Apellido14",
-    carta: `Nombre14:
+  { // 14
+    nombre: "Hillary Navarro",
+    carta: `Hillary:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre15 Apellido15",
-    carta: `Nombre15:
+  { // 15
+    nombre: "Karina Díaz",
+    carta: `Karina:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre16 Apellido16",
-    carta: `Nombre16:
+  { // 16
+    nombre: "Liseska Pineda",
+    carta: `Liseska:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre17 Apellido17",
-    carta: `Nombre17:
+  { // 17
+    nombre: "Maurer Cruz",
+    carta: `Maurer:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre18 Apellido18",
-    carta: `Nombre18:
+  { // 18
+    nombre: "Annette Reyes",
+    carta: `Annette:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre19 Apellido19",
-    carta: `Nombre19:
+  { // 19
+    nombre: "Dagoberto Doblado",
+    carta: `Dagoberto:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre20 Apellido20",
-    carta: `Nombre20:
+  { // 20
+    nombre: "Darvin Vásquez",
+    carta: `Darvin:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre21 Apellido21",
-    carta: `Nombre21:
+  { // 21
+    nombre: "Eduardo Ramos",
+    carta: `Eduardo:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre22 Apellido22",
-    carta: `Nombre22:
+  { // 22
+    nombre: "Efraín Dubón",
+    carta: `Efraín:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre23 Apellido23",
-    carta: `Nombre23:
+  { // 23
+    nombre: "Fernando Martínez",
+    carta: `Fernando:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre24 Apellido24",
-    carta: `Nombre24:
+  { // 24
+    nombre: "Héctor Herrera",
+    carta: `Héctor:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre25 Apellido25",
-    carta: `Nombre25:
+  { // 25
+    nombre: "Jorge González",
+    carta: `Jorge:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre26 Apellido26",
-    carta: `Nombre26:
+  { // 26
+    nombre: "Leonardo Pineda",
+    carta: `Leonardo:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre27 Apellido27",
-    carta: `Nombre27:
+  { // 27
+    nombre: "María Domínguez",
+    carta: `María:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre28 Apellido28",
-    carta: `Nombre28:
+  { // 28
+    nombre: "Nancy Rodríguez",
+    carta: `Nancy:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre29 Apellido29",
-    carta: `Nombre29:
+  { // 29
+    nombre: "Sthephanie Cruz",
+    carta: `Sthephanie:
 
 Escribe aquí el mensaje.`
   },
-  {
-    nombre: "Nombre30 Apellido30",
-    carta: `Nombre30:
+  { // 30
+    nombre: "Victoria Aguilar",
+    carta: `Victoria:
+
+Escribe aquí el mensaje.`
+  },
+  { // 31
+    nombre: "Belén Andrade",
+    carta: `Belén:
+
+Escribe aquí el mensaje.`
+  },
+  { // 32
+    nombre: "David López",
+    carta: `David:
+
+Escribe aquí el mensaje.`
+  },
+  { // 33
+    nombre: "Esmeralda Alvarado",
+    carta: `Esmeralda:
+
+Escribe aquí el mensaje.`
+  },
+  { // 34
+    nombre: "Fabián Ponce",
+    carta: `Fabián:
+
+Escribe aquí el mensaje.`
+  },
+  { // 35
+    nombre: "Gixi Martínez",
+    carta: `Gixi:
+
+Escribe aquí el mensaje.`
+  },
+  { // 36
+    nombre: "Jackeline Varela",
+    carta: `Jackeline:
+
+Escribe aquí el mensaje.`
+  },
+  { // 37
+    nombre: "Jenifer Benítez",
+    carta: `Jenifer:
+
+Escribe aquí el mensaje.`
+  },
+  { // 38
+    nombre: "Josmary Marcia",
+    carta: `Josmary:
+
+Escribe aquí el mensaje.`
+  },
+  { // 39
+    nombre: "Juan Pineda",
+    carta: `Juan:
+
+Escribe aquí el mensaje.`
+  },
+  { // 40
+    nombre: "Karlet Barahona",
+    carta: `Karlet:
+
+Escribe aquí el mensaje.`
+  },
+  { // 41
+    nombre: "Madizon Pineda",
+    carta: `Madizon:
+
+Escribe aquí el mensaje.`
+  },
+  { // 42
+    nombre: "Miguel Orellana",
+    carta: `Miguel:
+
+Escribe aquí el mensaje.`
+  },
+  { // 43
+    nombre: "Moisés Herrera",
+    carta: `Moisés:
+
+Escribe aquí el mensaje.`
+  },
+  { // 44
+    nombre: "Sayda Lainez",
+    carta: `Sayda:
+
+Escribe aquí el mensaje.`
+  },
+  { // 45
+    nombre: "Valeria Chinchilla",
+    carta: `Valeria:
+
+Escribe aquí el mensaje.`
+  },
+  { // 46
+    nombre: "Yessenia Portillo",
+    carta: `Yessenia:
+
+Escribe aquí el mensaje.`
+  },
+  { // 47
+    nombre: "Yuk Duan",
+    carta: `Yuk:
+
+Escribe aquí el mensaje.`
+  },
+  { // 48
+    nombre: "Lidio Rivera",
+    carta: `Lidio:
+
+Escribe aquí el mensaje.`
+  },
+  { // 49
+    nombre: "Melissa Rodríguez",
+    carta: `Melissa:
+
+Escribe aquí el mensaje.`
+  },
+  { // 50
+    nombre: "Dilma Sánchez",
+    carta: `Dilma:
+
+Escribe aquí el mensaje.`
+  },
+  { // 51
+    nombre: "Sally Andrade",
+    carta: `Sally:
+
+Escribe aquí el mensaje.`
+  },
+  { // 52
+    nombre: "Sissi Guevara",
+    carta: `Sissi:
+
+Escribe aquí el mensaje.`
+  },
+  { // 53
+    nombre: "Sofía Mejía",
+    carta: `Sofía:
+
+Escribe aquí el mensaje.`
+  },
+  { // 54
+    nombre: "Amy Tosta",
+    carta: `Amy:
+
+Escribe aquí el mensaje.`
+  },
+  { // 55
+    nombre: "Angie Tinoco",
+    carta: `Angie:
+
+Escribe aquí el mensaje.`
+  },
+  { // 56
+    nombre: "Tatiana Franco",
+    carta: `Tatiana:
+
+Escribe aquí el mensaje.`
+  },
+  { // 57
+    nombre: "Aminta Villalobos",
+    carta: `Aminta:
+
+Escribe aquí el mensaje.`
+  },
+  { // 58
+    nombre: "Eyby Rodríguez",
+    carta: `Eyby:
+
+Escribe aquí el mensaje.`
+  },
+  { // 59
+    nombre: "Dailyn Escoto",
+    carta: `Dailyn:
+
+Escribe aquí el mensaje.`
+  },
+  { // 60
+    nombre: "Alejandra Villanueva",
+    carta: `Alejandra:
+
+Escribe aquí el mensaje.`
+  },
+  { // 61
+    nombre: "Ana Guevara",
+    carta: `Ana:
+
+Escribe aquí el mensaje.`
+  },
+  { // 62
+    nombre: "Edwin Flores",
+    carta: `Edwin:
+
+Escribe aquí el mensaje.`
+  },
+  { // 63
+    nombre: "Daniela Escoto",
+    carta: `Daniela:
+
+Escribe aquí el mensaje.`
+  },
+  { // 64
+    nombre: "Andrea Monterroso",
+    carta: `Andrea:
+
+Escribe aquí el mensaje.`
+  },
+  { // 65
+    nombre: "Katherine Castro",
+    carta: `Katherine:
+
+Escribe aquí el mensaje.`
+  },
+  { // 66
+    nombre: "Pamela Chacón",
+    carta: `Pamela:
+
+Escribe aquí el mensaje.`
+  },
+  { // 67
+    nombre: "Dazled Pineda",
+    carta: `Dazled:
+
+Escribe aquí el mensaje.`
+  },
+  { // 68
+    nombre: "Dariela Bonilla",
+    carta: `Dariela:
+
+Escribe aquí el mensaje.`
+  },
+  { // 69
+    nombre: "Evelin Chicas",
+    carta: `Evelin:
+
+Escribe aquí el mensaje.`
+  },
+  { // 70
+    nombre: "Anahy Amaya",
+    carta: `Anahy:
+
+Escribe aquí el mensaje.`
+  },
+  { // 71
+    nombre: "Lines Del Cid",
+    carta: `Lines:
+
+Escribe aquí el mensaje.`
+  },
+  { // 72
+    nombre: "Paola Martínez",
+    carta: `Paola:
+
+Escribe aquí el mensaje.`
+  },
+  { // 73
+    nombre: "Keisy Aguilar",
+    carta: `Keisy:
+
+Escribe aquí el mensaje.`
+  },
+  { // 74
+    nombre: "Nataly Peña",
+    carta: `Nataly:
+
+Escribe aquí el mensaje.`
+  },
+  { // 75
+    nombre: "Odalis Milla",
+    carta: `Odalis:
+
+Escribe aquí el mensaje.`
+  },
+  { // 76
+    nombre: "Allan Ardón",
+    carta: `Allan:
+
+Escribe aquí el mensaje.`
+  },
+  { // 77
+    nombre: "Paola Baltodano",
+    carta: `Paola:
+
+Escribe aquí el mensaje.`
+  },
+  { // 78
+    nombre: "Luis",
+    carta: `Luis:
+
+Escribe aquí el mensaje.`
+  },
+  { // 79
+    nombre: "Ángela Orellana",
+    carta: `Ángela:
+
+Escribe aquí el mensaje.`
+  },
+  { // 80
+    nombre: "Giselle López",
+    carta: `Giselle:
 
 Escribe aquí el mensaje.`
   },
