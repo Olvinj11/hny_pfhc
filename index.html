@@ -214,6 +214,16 @@ function abrir(p, origen) {
   const x = document.createElement("button"); x.className = "cerrar"; x.textContent = "×"; x.setAttribute("aria-label", "Cerrar");
   x.onclick = cerrar;
   hoja.append(x);
+  const mio = ++cargaActual;
+
+  // Esqueleto mientras carga la imagen
+  hoja.classList.add("imagen");
+  const sk = document.createElement("div");
+  sk.className = "esqueleto";
+  sk.setAttribute("role", "status");
+  sk.setAttribute("aria-label", "Cargando tu carta");
+  sk.innerHTML = '<span class="sk-sobre"></span><span class="sk-papel"><i></i><b></b><b></b><b></b><b></b></span><span class="sk-pie"></span>';
+  hoja.append(sk);
 
   // Carta diseñada: assets/cartas/<nombre-apellido>.jpg. Si no existe, se muestra el texto de cartas.js
   const img = new Image();
