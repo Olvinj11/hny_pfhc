@@ -106,9 +106,13 @@
 
   .hoja.imagen { background: none; box-shadow: none; padding: 0; max-width: 520px; }
   .hoja.imagen .diseno { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 20px 50px #000a; }
-  .hoja.imagen .cerrar { top: -10px; right: -6px; width: 34px; height: 34px; padding: 0; text-align: center; line-height: 32px;
-    background: var(--papel); color: var(--tinta); border-radius: 50%; box-shadow: 0 2px 8px #0008; z-index: 1; }
-  .descargar { display: block; width: fit-content; margin: 16px auto 0; padding: 8px 20px; color: var(--papel);
+  .hoja.imagen .cerrar { top: -10px; right: -6px; width: 34px; height: 34px; padding: 0; font-size: 0;
+    background: var(--papel); border-radius: 50%; box-shadow: 0 2px 8px #0008; z-index: 1; }
+  .hoja.imagen .cerrar::before, .hoja.imagen .cerrar::after { /* X dibujada, centrada exacta */
+    content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px;
+    background: var(--tinta); border-radius: 1px; transform: rotate(45deg); }
+  .hoja.imagen .cerrar::after { transform: rotate(-45deg); }
+  .descargar { font-family: Montserrat, Arial, sans-serif; font-weight: 600; font-size: .95rem; letter-spacing: .02em; display: block; width: fit-content; margin: 16px auto 0; padding: 8px 20px; color: var(--papel);
     border: 1px solid var(--papel); border-radius: 999px; text-decoration: none; }
   .descargar:hover, .descargar:focus-visible { background: var(--papel); color: var(--tinta); }
   footer { font-family: Montserrat, Arial, sans-serif; letter-spacing: .02em; text-align: center; opacity: .5; font-size: .8rem; margin-top: 50px; }
