@@ -112,6 +112,19 @@
     content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px;
     background: var(--tinta); border-radius: 1px; transform: rotate(45deg); }
   .hoja.imagen .cerrar::after { transform: rotate(-45deg); }
+  .esqueleto { position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden;
+    background: #3a2a22; box-shadow: 0 20px 50px #000a; }
+  .esqueleto span { position: absolute; display: block; background: #ffffff14; }
+  .esqueleto .sk-sobre { left: 6%; right: 12%; top: 22%; height: 26%; border-radius: 12px; }
+  .esqueleto .sk-papel { left: 20%; right: 18%; top: 44%; height: 34%; padding: 5% 6%; display: grid; gap: 7px; align-content: start; background: #ffffff1c; border-radius: 3px; }
+  .esqueleto .sk-papel i { height: 22px; width: 62%; margin: 0 auto 6px; border-radius: 4px; background: #ffffff26; }
+  .esqueleto .sk-papel b { height: 9px; border-radius: 4px; background: #ffffff1a; }
+  .esqueleto .sk-papel b:nth-child(odd) { width: 92%; margin: 0 auto; }
+  .esqueleto .sk-pie { left: 14%; right: 14%; bottom: 7%; height: 12px; border-radius: 6px; }
+  .esqueleto::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, #ffffff22, transparent); animation: brillo 1.4s infinite; }
+  @keyframes brillo { to { transform: translateX(100%); } }
+  @media (prefers-reduced-motion: reduce) { .esqueleto::after { animation: none; } }
   .descargar { font-family: Montserrat, Arial, sans-serif; font-weight: 600; font-size: .95rem; letter-spacing: .02em; display: block; width: fit-content; margin: 16px auto 0; padding: 8px 20px; color: var(--papel);
     border: 1px solid var(--papel); border-radius: 999px; text-decoration: none; }
   .descargar:hover, .descargar:focus-visible { background: var(--papel); color: var(--tinta); }
@@ -166,6 +179,7 @@ if (repetidos.length) console.warn("Nombres repetidos en cartas.js:", repetidos)
 
 const leidas = new Set(JSON.parse(localStorage.getItem("leidas") || "[]"));
 let ultimoFoco = null;
+let cargaActual = 0;
 
 // Giros fijos por posición, para que no cambien en cada carga
 const giro = i => [-2.2, 1.4, -0.8, 2, -1.5, 0.9][i % 6] + "deg";
@@ -206,13 +220,17 @@ function abrir(p, origen) {
   img.className = "diseno";
   img.alt = "Carta para " + p.nombre + ": " + p.carta.trim().replace(/\s+/g, " ");
   img.onload = () => {
-    hoja.classList.add("imagen");
+    if (mio !== cargaActual) return;
+    sk.remove();
     const d = document.createElement("a");
     d.className = "descargar"; d.textContent = "Guardar mi carta";
     d.href = img.src; d.download = "carta-" + id + ".jpg";
     hoja.append(img, d);
   };
   img.onerror = () => {
+    if (mio !== cargaActual) return;
+    sk.remove();
+    hoja.classList.remove("imagen");
     const h = document.createElement("h2"); h.textContent = p.nombre;
     const t = document.createElement("div"); t.className = "texto"; t.textContent = p.carta.trim();
     const f = document.createElement("p"); f.className = "firma"; f.textContent = p.firma || FIRMA;
@@ -230,6 +248,7 @@ function abrir(p, origen) {
 }
 
 function cerrar() {
+  cargaActual++;
   $("velo").classList.remove("abierto");
   document.body.style.overflow = "";
   history.replaceState(null, "", location.pathname + location.search);
