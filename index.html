@@ -7,7 +7,7 @@
 <title>Una carta para ti</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Style+Script&display=swap" rel="stylesheet">
 <style>
   :root {
     --mesa: #3b2f2a;
@@ -20,7 +20,7 @@
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100vh; color: var(--papel);
-    font-family: Lora, Georgia, serif;
+    font-family: Kalam, "Comic Sans MS", cursive;
     background-color: var(--mesa);
     background-image:
       repeating-linear-gradient(92deg, #ffffff06 0 2px, transparent 2px 7px),
@@ -29,8 +29,8 @@
   main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 60px; }
 
   header { text-align: center; margin-bottom: 28px; }
-  header .grupo { font-size: .85rem; letter-spacing: .25em; text-transform: uppercase; opacity: .7; }
-  h1 { font-family: Caveat, cursive; font-weight: 700; font-size: clamp(2.6rem, 8vw, 4.4rem); margin: 6px 0 4px; line-height: 1; }
+  header .grupo { font-family: 'Style Script', cursive; font-size: clamp(1.4rem, 4.5vw, 2rem); color: var(--kraft); }
+  h1 { font-family: 'Style Script', cursive; font-weight: 400; font-size: clamp(2.8rem, 9vw, 5rem); margin: 6px 0 4px; line-height: 1; }
   header p { margin: 8px auto 0; max-width: 34rem; opacity: .85; line-height: 1.5; }
 
   .buscar { display: flex; justify-content: center; margin: 26px 0 34px; }
@@ -89,9 +89,9 @@
     animation: llega .5s ease-out both;
   }
   @keyframes llega { from { opacity: 0; transform: translateY(40px) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
-  .hoja h2 { font-family: Caveat, cursive; font-weight: 500; font-size: 1.3rem; margin: 0 0 14px; color: var(--rojo); }
+  .hoja h2 { font-family: 'Style Script', cursive; font-weight: 400; font-size: 1.7rem; margin: 0 0 14px; color: var(--rojo); }
   .hoja .texto { font-family: Caveat, cursive; font-weight: 500; font-size: 1.55rem; line-height: 34px; white-space: pre-wrap; }
-  .hoja .firma { font-family: Caveat, cursive; font-weight: 700; font-size: 1.6rem; text-align: right; margin: 18px 0 0; }
+  .hoja .firma { font-family: 'Style Script', cursive; font-size: 1.7rem; text-align: right; margin: 18px 0 0; }
   .hoja .cerrar {
     all: unset; cursor: pointer; position: absolute; top: 8px; right: 12px;
     font-size: 1.6rem; line-height: 1; padding: 6px; color: #6b5c52;
