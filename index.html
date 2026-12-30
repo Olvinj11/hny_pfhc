@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Una carta para ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mesa: #3b2f2a;
+    --kraft: #c9a678;
+    --kraft-osc: #b08d5e;
+    --papel: #fbf6ea;
+    --tinta: #2c2420;
+    --rojo: #a63d2f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--papel);
+    font-family: Lora, Georgia, serif;
+    background-color: var(--mesa);
+    background-image:
+      repeating-linear-gradient(92deg, #ffffff06 0 2px, transparent 2px 7px),
+      repeating-linear-gradient(88deg, #00000012 0 1px, transparent 1px 11px);
+  }
+  main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 60px; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  header .grupo { font-size: .85rem; letter-spacing: .25em; text-transform: uppercase; opacity: .7; }
+  h1 { font-family: Caveat, cursive; font-weight: 700; font-size: clamp(2.6rem, 8vw, 4.4rem); margin: 6px 0 4px; line-height: 1; }
+  header p { margin: 8px auto 0; max-width: 34rem; opacity: .85; line-height: 1.5; }
+
+  .buscar { display: flex; justify-content: center; margin: 26px 0 34px; }
+  .buscar input {
+    width: min(360px, 100%); padding: 10px 14px; font: inherit;
+    background: #00000030; color: var(--papel);
+    border: 0; border-bottom: 2px solid #ffffff55; border-radius: 0;
+  }
+  .buscar input::placeholder { color: #fbf6ea99; }
+  .buscar input:focus { outline: none; border-bottom-color: var(--papel); }
+
+  .mesa { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 30px 26px; }
+
+  .sobre {
+    all: unset; cursor: pointer; display: block; position: relative;
+    height: 140px; background: var(--kraft); border-radius: 3px;
+    box-shadow: 0 2px 0 #0003, 0 8px 16px #0004;
+    transform: rotate(var(--giro, 0deg));
+    transition: transform .2s, box-shadow .2s;
+  }
+  .sobre:hover, .sobre:focus-visible { transform: rotate(0) translateY(-6px); box-shadow: 0 2px 0 #0003, 0 16px 22px #0005; }
+  .sobre:focus-visible { outline: 2px solid var(--papel); outline-offset: 4px; }
+  .sobre::before { /* pliegues */
+    content: ""; position: absolute; inset: 0; border-radius: 3px;
+    background:
+      linear-gradient(to top right, transparent calc(50% - .5px), #0002 50%, transparent calc(50% + 1px)) left bottom / 50% 62% no-repeat,
+      linear-gradient(to top left,  transparent calc(50% - .5px), #0002 50%, transparent calc(50% + 1px)) right bottom / 50% 62% no-repeat,
+      linear-gradient(to bottom right, var(--kraft-osc) calc(50% - .5px), transparent 50%) top left / 50% 55% no-repeat,
+      linear-gradient(to bottom left,  var(--kraft-osc) calc(50% - .5px), transparent 50%) top right / 50% 55% no-repeat;
+  }
+  .sobre .nombre {
+    position: absolute; left: 10px; right: 10px; bottom: 16px; text-align: center;
+    font-family: Caveat, cursive; font-weight: 700; font-size: 1.7rem; line-height: 1.05;
+    color: var(--tinta);
+  }
+  .sobre .sello {
+    position: absolute; left: 50%; top: 40%; width: 26px; height: 26px; margin: -13px 0 0 -13px;
+    border-radius: 50%; background: var(--rojo); box-shadow: inset 0 0 0 3px #00000022, 0 1px 2px #0005;
+  }
+  .sobre.leida { filter: saturate(.7) brightness(.92); }
+  .sobre.leida .sello { background: #7d7d6a; }
+
+  .vacio { text-align: center; opacity: .8; padding: 30px 0; }
+
+  /* Carta */
+  #velo {
+    position: fixed; inset: 0; z-index: 10; display: none; overflow-y: auto;
+    background: #1b1410e6; padding: 24px 14px;
+  }
+  #velo.abierto { display: block; }
+  .hoja {
+    position: relative; max-width: 560px; margin: 4vh auto; padding: 38px 34px 30px;
+    background-color: var(--papel); color: var(--tinta);
+    background-image: repeating-linear-gradient(transparent 0 33px, #8fa7c433 33px 34px);
+    border-radius: 2px; box-shadow: 0 20px 50px #000a;
+    animation: llega .5s ease-out both;
+  }
+  @keyframes llega { from { opacity: 0; transform: translateY(40px) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+  .hoja h2 { font-family: Caveat, cursive; font-weight: 500; font-size: 1.3rem; margin: 0 0 14px; color: var(--rojo); }
+  .hoja .texto { font-family: Caveat, cursive; font-weight: 500; font-size: 1.55rem; line-height: 34px; white-space: pre-wrap; }
+  .hoja .firma { font-family: Caveat, cursive; font-weight: 700; font-size: 1.6rem; text-align: right; margin: 18px 0 0; }
+  .hoja .cerrar {
+    all: unset; cursor: pointer; position: absolute; top: 8px; right: 12px;
+    font-size: 1.6rem; line-height: 1; padding: 6px; color: #6b5c52;
+  }
+  .hoja .cerrar:hover { color: var(--rojo); }
+  .hoja .cerrar:focus-visible { outline: 2px solid var(--rojo); }
+
+  footer { text-align: center; opacity: .5; font-size: .8rem; margin-top: 50px; }
+  @media (prefers-reduced-motion: reduce) { .hoja { animation: none; } .sobre { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="grupo" id="grupo"></div>
+    <h1>Una carta para ti</h1>
+    <p>Empieza un año nuevo y quisimos escribirle a cada integrante. Busca el sobre con tu nombre y ábrelo.</p>
+  </header>
+
+  <div class="buscar">
+    <input id="q" type="search" placeholder="Busca tu nombre" aria-label="Buscar tu nombre" autocomplete="off">
+  </div>
+
+  <div class="mesa" id="mesa"></div>
+  <p class="vacio" id="vacio" hidden>No encontramos ese nombre. Revisa cómo está escrito o pregúntale a la coordinación.</p>
+
+  <footer id="pie"></footer>
+</main>
+
+<div id="velo" role="dialog" aria-modal="true" aria-label="Carta">
+  <article class="hoja" id="hoja"></article>
+</div>
+
+<script src="cartas.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+$("grupo").textContent = GRUPO;
+$("pie").textContent = GRUPO + " · " + ANIO;
+document.title = "Una carta para ti · " + GRUPO;
+
+INTEGRANTES.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+const repetidos = INTEGRANTES.map(p => slug(p.nombre)).filter((s, i, a) => a.indexOf(s) !== i);
+if (repetidos.length) console.warn("Nombres repetidos en cartas.js:", repetidos);
+
+const leidas = new Set(JSON.parse(localStorage.getItem("leidas") || "[]"));
+let ultimoFoco = null;
+
+// Giros fijos por posición, para que no cambien en cada carga
+const giro = i => [-2.2, 1.4, -0.8, 2, -1.5, 0.9][i % 6] + "deg";
+
+function pintar(filtro = "") {
+  const mesa = $("mesa");
+  mesa.innerHTML = "";
+  const f = norm(filtro);
+  let n = 0;
+  INTEGRANTES.forEach((p, i) => {
+    if (f && !norm(p.nombre).includes(f)) return;
+    n++;
+    const b = document.createElement("button");
+    b.className = "sobre" + (leidas.has(slug(p.nombre)) ? " leida" : "");
+    b.style.setProperty("--giro", giro(i));
+    b.setAttribute("aria-label", "Abrir la carta de " + p.nombre);
+    const nom = document.createElement("span"); nom.className = "nombre"; nom.textContent = p.nombre;
+    const sel = document.createElement("span"); sel.className = "sello";
+    b.append(sel, nom);
+    b.onclick = () => abrir(p, b);
+    mesa.appendChild(b);
+  });
+  $("vacio").hidden = n > 0;
+}
+
+function abrir(p, origen) {
+  ultimoFoco = origen || null;
+  const hoja = $("hoja");
+  hoja.innerHTML = "";
+  const x = document.createElement("button"); x.className = "cerrar"; x.textContent = "×"; x.setAttribute("aria-label", "Cerrar");
+  x.onclick = cerrar;
+  const h = document.createElement("h2"); h.textContent = p.nombre;
+  const t = document.createElement("div"); t.className = "texto"; t.textContent = p.carta.trim();
+  const f = document.createElement("p"); f.className = "firma"; f.textContent = p.firma || FIRMA;
+  hoja.append(x, h, t, f);
+  $("velo").classList.add("abierto");
+  $("velo").scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  x.focus();
+  leidas.add(slug(p.nombre));
+  localStorage.setItem("leidas", JSON.stringify([...leidas]));
+  if (location.hash !== "#" + slug(p.nombre)) history.replaceState(null, "", "#" + slug(p.nombre));
+}
+
+function cerrar() {
+  $("velo").classList.remove("abierto");
+  document.body.style.overflow = "";
+  history.replaceState(null, "", location.pathname + location.search);
+  pintar($("q").value);
+  if (ultimoFoco && document.body.contains(ultimoFoco)) ultimoFoco.focus();
+}
+
+$("velo").addEventListener("click", e => { if (e.target === $("velo")) cerrar(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && $("velo").classList.contains("abierto")) cerrar(); });
+$("q").addEventListener("input", e => pintar(e.target.value));
+
+// Enlace directo: index.html#ana-perez abre la carta de esa persona
+function desdeEnlace() {
+  const id = location.hash.slice(1);
+  const p = id && INTEGRANTES.find(x => slug(x.nombre) === id);
+  if (p) abrir(p);
+}
+
+pintar();
+desdeEnlace();
+</script>
+</body>
+</html>
