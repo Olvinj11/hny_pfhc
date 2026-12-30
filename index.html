@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Una carta para ti</title>
+<title>Hay un mensaje pensado para ti</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Style+Script&family=Libre+Caslon+Condensed:wght@500;700&display=swap" rel="stylesheet">
@@ -121,7 +121,7 @@
   <header>
     <img class="escudo" src="assets/escudo.png" alt="Escudo del grupo">
     <div class="grupo" id="grupo"></div>
-    <h1>Una carta para ti</h1>
+    <h1>Hay un mensaje pensado para ti</h1>
     <p>Empieza un año nuevo y quisimos escribirle a cada integrante. Busca el sobre con tu nombre y ábrelo.</p>
   </header>
 
@@ -146,8 +146,8 @@ const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase
 const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 $("grupo").textContent = GRUPO;
-$("pie").textContent = GRUPO + " · " + ANIO;
-document.title = "Una carta para ti · " + GRUPO;
+$("pie").textContent = GRUPO + " · Giselle López — Coordinación de Comunicaciones y Redes Sociales " + ANIO;
+document.title = "Hay un mensaje pensado para ti · " + GRUPO;
 
 INTEGRANTES.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 const repetidos = INTEGRANTES.map(p => slug(p.nombre)).filter((s, i, a) => a.indexOf(s) !== i);
